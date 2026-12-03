@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:catbreeds/features/breeds/data/models/breed_model.dart';
+import 'package:catbreeds/shared/models/breed_model.dart';
 import 'package:catbreeds/features/breeds/presentation/widgets/breed_card.dart';
 import '../../../../fixtures/breed_fixtures.dart';
 

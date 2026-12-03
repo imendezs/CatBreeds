@@ -4,6 +4,7 @@ import 'package:catbreeds/features/breeds/data/datasources/breeds_remote_datasou
 import 'package:catbreeds/features/breeds/data/repositories/breeds_repository.dart';
 import '../../../../fixtures/breed_fixtures.dart';
 
+
 class MockDatasource extends Mock implements BreedsRemoteDatasource {}
 
 void main() {
@@ -33,13 +34,4 @@ void main() {
     expect(() => repository.getBreeds(), throwsException);
   });
 
-  test('getBreedById delegates to datasource', () async {
-    when(() => mockDatasource.getBreedById('abys'))
-        .thenAnswer((_) async => fakeBreed);
-
-    final result = await repository.getBreedById('abys');
-
-    expect(result, fakeBreed);
-    verify(() => mockDatasource.getBreedById('abys')).called(1);
-  });
 }

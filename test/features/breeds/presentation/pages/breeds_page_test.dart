@@ -4,13 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:catbreeds/core/router/app_router.dart';
 import 'package:catbreeds/features/breed_detail/presentation/pages/breed_detail_page.dart';
-import 'package:catbreeds/features/breeds/data/models/breed_model.dart';
+import 'package:catbreeds/features/breed_detail/data/repositories/breed_detail_repository.dart';
+import 'package:catbreeds/shared/models/breed_model.dart';
 import 'package:catbreeds/features/breeds/data/repositories/breeds_repository.dart';
 import 'package:catbreeds/features/breeds/presentation/pages/breeds_page.dart';
 import 'package:catbreeds/features/breeds/presentation/viewmodels/breeds_viewmodel.dart';
 import 'package:catbreeds/features/breeds/presentation/widgets/breed_card.dart';
 import 'package:catbreeds/shared/widgets/atoms/app_loading_widget.dart';
 import '../../../../fixtures/fake_breeds_repository.dart';
+import '../../../../fixtures/fake_breed_detail_repository.dart';
 
 Future<void> pumpPage(WidgetTester tester, BreedsRepository repo) {
   return tester.pumpWidget(
@@ -139,6 +141,8 @@ void main() {
         overrides: [
           breedsRepositoryProvider
               .overrideWithValue(const FakeBreedsRepository()),
+          breedDetailRepositoryProvider
+              .overrideWithValue(const FakeBreedDetailRepository()),
         ],
         child: MaterialApp.router(routerConfig: router),
       ),

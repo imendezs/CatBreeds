@@ -5,24 +5,24 @@ import 'package:go_router/go_router.dart';
 import 'package:catbreeds/core/router/app_router.dart';
 import 'package:catbreeds/core/network/app_error.dart';
 import 'package:catbreeds/features/breed_detail/presentation/pages/breed_detail_page.dart';
-import 'package:catbreeds/features/breeds/data/models/breed_model.dart';
-import 'package:catbreeds/features/breeds/data/repositories/breeds_repository.dart';
+import 'package:catbreeds/shared/models/breed_model.dart';
+import 'package:catbreeds/features/breed_detail/data/repositories/breed_detail_repository.dart';
 import 'package:catbreeds/shared/widgets/atoms/app_loading_widget.dart';
 import '../../../../fixtures/breed_fixtures.dart';
-import '../../../../fixtures/fake_breeds_repository.dart';
+import '../../../../fixtures/fake_breed_detail_repository.dart';
 
-Widget _pumpable([FakeBreedsRepository? repository]) {
+Widget _pumpable([FakeBreedDetailRepository? repository]) {
   return ProviderScope(
     retry: (_, _) => null,
     overrides: [
-      breedsRepositoryProvider
-          .overrideWithValue(repository ?? const FakeBreedsRepository()),
+      breedDetailRepositoryProvider
+          .overrideWithValue(repository ?? const FakeBreedDetailRepository()),
     ],
     child: const MaterialApp(home: BreedDetailPage(breedId: 'abys')),
   );
 }
 
-class _CountingRepository extends FakeBreedsRepository {
+class _CountingRepository extends FakeBreedDetailRepository {
   _CountingRepository({this.failOnce = false});
 
   final bool failOnce;
@@ -83,7 +83,7 @@ void main() {
 
   testWidgets('shows error with back button when fetch fails', (tester) async {
     await tester.pumpWidget(
-      _pumpable(const FakeBreedsRepository(fakeBreeds, 'error')),
+      _pumpable(const FakeBreedDetailRepository(fakeBreeds, 'error')),
     );
     await tester.pump();
 
@@ -95,7 +95,7 @@ void main() {
   testWidgets('shows friendly message for AppError', (tester) async {
     await tester.pumpWidget(
       _pumpable(
-        const FakeBreedsRepository(
+        const FakeBreedDetailRepository(
           fakeBreeds,
           AppError('This content is not available right now.'),
         ),
@@ -146,8 +146,8 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
-          breedsRepositoryProvider
-              .overrideWithValue(const FakeBreedsRepository()),
+          breedDetailRepositoryProvider
+              .overrideWithValue(const FakeBreedDetailRepository()),
         ],
         child: MaterialApp.router(routerConfig: router),
       ),

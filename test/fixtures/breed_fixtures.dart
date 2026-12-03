@@ -1,4 +1,4 @@
-import 'package:catbreeds/features/breeds/data/models/breed_model.dart';
+import 'package:catbreeds/shared/models/breed_model.dart';
 
 const breedJson = {
   'id': 'abys',

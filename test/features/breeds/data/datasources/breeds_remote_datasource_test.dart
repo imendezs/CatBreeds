@@ -34,6 +34,22 @@ void main() {
       verify(() => mockDio.get('/breeds')).called(1);
     });
 
+    test('skips malformed items and returns valid breeds', () async {
+      when(() => mockDio.get('/breeds')).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(path: '/breeds'),
+          data: [breedJson, <String, dynamic>{}, breedJsonNoOptionals],
+          statusCode: 200,
+        ),
+      );
+
+      final result = await datasource.getBreeds();
+
+      expect(result, hasLength(2));
+      expect(result[0].id, 'abys');
+      expect(result[1].id, 'aege');
+    });
+
     test('returns empty list when response is empty', () async {
       when(() => mockDio.get('/breeds')).thenAnswer(
         (_) async => Response(
@@ -48,21 +64,6 @@ void main() {
       expect(result, isEmpty);
     });
 
-    test('getBreedById returns BreedModel on 200', () async {
-      when(() => mockDio.get('/breeds/abys')).thenAnswer(
-        (_) async => Response(
-          requestOptions: RequestOptions(path: '/breeds/abys'),
-          data: breedJson,
-          statusCode: 200,
-        ),
-      );
-
-      final result = await datasource.getBreedById('abys');
-
-      expect(result.id, 'abys');
-      expect(result.name, 'Abyssinian');
-      verify(() => mockDio.get('/breeds/abys')).called(1);
-    });
 
     test('throws AppError when response is not a list', () {
       when(() => mockDio.get('/breeds')).thenAnswer(
@@ -85,19 +86,6 @@ void main() {
       );
     });
 
-    test('getBreedById throws AppError on DioException', () {
-      when(() => mockDio.get('/breeds/abys')).thenThrow(
-        DioException(
-          requestOptions: RequestOptions(path: '/breeds/abys'),
-          type: DioExceptionType.connectionError,
-        ),
-      );
-
-      expect(
-        () => datasource.getBreedById('abys'),
-        throwsA(isA<AppError>()),
-      );
-    });
   });
 
   group('errors', () {

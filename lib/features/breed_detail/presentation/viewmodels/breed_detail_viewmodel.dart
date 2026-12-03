@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../breeds/data/models/breed_model.dart';
-import '../../../breeds/data/repositories/breeds_repository.dart';
+import '../../../../shared/models/breed_model.dart';
+import '../../data/repositories/breed_detail_repository.dart';
 
 final breedDetailProvider =
     FutureProvider.autoDispose.family<BreedModel, String>((ref, id) {
-  return ref.watch(breedsRepositoryProvider).getBreedById(id);
+  return ref.watch(breedDetailRepositoryProvider).getBreedById(id);
 });
