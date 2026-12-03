@@ -2,14 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/app_breakpoints.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_sizes.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/widgets/atoms/app_loading_widget.dart';
-import '../../../../shared/widgets/atoms/app_network_image.dart';
-import '../../../../shared/widgets/molecules/app_error_widget.dart';
-import '../../../breeds/data/models/breed_model.dart';
+import '../../../../core/theme/theme.dart';
+import '../../../../shared/widgets/widgets.dart';
+import '../../../../shared/models/breed_model.dart';
 import '../viewmodels/breed_detail_viewmodel.dart';
 import '../widgets/breed_info_panel.dart';
 

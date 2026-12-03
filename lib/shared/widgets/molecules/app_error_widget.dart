@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_sizes.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/theme.dart';
 import '../atoms/app_loading_widget.dart';
 
 class AppErrorWidget extends StatelessWidget {

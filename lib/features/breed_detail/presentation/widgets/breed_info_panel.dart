@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_border_radius.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_text_styles.dart';
-import '../../../../shared/widgets/molecules/app_stat_card.dart';
-import '../../../breeds/data/models/breed_model.dart';
+import '../../../../core/theme/theme.dart';
+import '../../../../shared/widgets/widgets.dart';
+import '../../../../shared/models/breed_model.dart';
 
 class BreedInfoPanel extends StatelessWidget {
   final BreedModel breed;
@@ -25,16 +22,22 @@ class BreedInfoPanel extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             _TemperamentSection(temperament: breed.temperament),
           ],
-          for (final (title, content) in [
-            ('Description', breed.description.isEmpty ? null : breed.description),
-            ('History', breed.history),
-            ('Bred for', breed.bredFor),
-            ('Perfect for', breed.perfectFor),
-          ])
-            if (content != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              _TextSection(title: title, content: content),
-            ],
+          if (breed.description.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            _TextSection(title: 'Description', content: breed.description),
+          ],
+          if (breed.history != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _TextSection(title: 'History', content: breed.history!),
+          ],
+          if (breed.bredFor != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _TextSection(title: 'Bred for', content: breed.bredFor!),
+          ],
+          if (breed.perfectFor != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _TextSection(title: 'Perfect for', content: breed.perfectFor!),
+          ],
           const SizedBox(height: AppSpacing.lg),
         ],
       ),
@@ -59,7 +62,7 @@ class _Header extends StatelessWidget {
         ],
         if (breed.breedGroup != null) ...[
           const SizedBox(height: AppSpacing.sm),
-          _Tag(label: breed.breedGroup!, accent: true),
+          AppTag(label: breed.breedGroup!, accent: true),
         ],
       ],
     );
@@ -141,44 +144,9 @@ class _TemperamentSection extends StatelessWidget {
         Wrap(
           spacing: AppSpacing.xs,
           runSpacing: AppSpacing.xs,
-          children: traits.map((t) => _Tag(label: t)).toList(),
+          children: traits.map((t) => AppTag(label: t)).toList(),
         ),
       ],
-    );
-  }
-}
-
-class _Tag extends StatelessWidget {
-  final String label;
-  final bool accent;
-
-  const _Tag({required this.label, this.accent = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: accent
-            ? AppColors.primary.withValues(alpha: 0.12)
-            : AppColors.background,
-        borderRadius:
-            accent ? AppBorderRadius.pillRadius : AppBorderRadius.cardRadius,
-        border: Border.all(
-          color: accent
-              ? AppColors.primary.withValues(alpha: 0.3)
-              : AppColors.border,
-        ),
-      ),
-      child: Text(
-        label,
-        style: accent
-            ? AppTextStyles.detailSectionLabel
-            : Theme.of(context).textTheme.labelMedium,
-      ),
     );
   }
 }
