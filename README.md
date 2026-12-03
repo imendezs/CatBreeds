@@ -16,7 +16,7 @@ Cat breed explorer app built with Flutter. Consumes [The Cat API](https://thecat
 
 | Category | Technology |
 | --- | --- |
-| Framework | Flutter >= 3.44.0 |
+| Framework | Flutter 3.44.8 (Dart 3.12.2) |
 | State Management | Riverpod (flutter_riverpod) |
 | Navigation | GoRouter |
 | HTTP Client | Dio |
@@ -51,17 +51,24 @@ Every business module lives under `features/` and is self-contained:
 
 ```
 features/[feature]/
-├── data/          # Models, datasource, repository
+├── data/          # Datasource, repository
 └── presentation/  # Pages, ViewModels, widgets
 ```
+
+A feature never imports another feature's `data/` layer. Entities shared
+by multiple features live in `shared/models/` (`BreedModel`).
 
 ### Atomic Design
 
 Shared widgets under `shared/widgets/` follow Atomic Design:
 
-- `atoms/` — single-purpose widgets (loader, network image)
+- `atoms/` — single-purpose widgets (loader, network image, tag)
 - `molecules/` — units combining atoms (stat card, search bar, error/empty states)
 - Feature-specific widgets stay inside their feature folder
+
+`core/theme/` and `shared/widgets/` expose barrel files (`theme.dart`,
+`widgets.dart`, `atoms.dart`, `molecules.dart`) that re-export their
+folder's public files — one import instead of many.
 
 ## Project Structure
 
@@ -73,11 +80,11 @@ lib/
 │   ├── router/            # GoRouter routes + slide transitions
 │   └── theme/             # Design system (colors, typography, spacing,
 │                          #  sizes, border radius, breakpoints)
+│                          #  + theme.dart barrel
 ├── features/
 │   ├── splash/            # Splash screen
 │   ├── breeds/            # Breeds list + search
 │   │   ├── data/
-│   │   │   ├── models/
 │   │   │   ├── datasources/
 │   │   │   └── repositories/
 │   │   └── presentation/
@@ -85,14 +92,18 @@ lib/
 │   │       ├── pages/
 │   │       └── widgets/
 │   └── breed_detail/      # Breed detail fetched by id
+│       ├── data/
+│       │   ├── datasources/
+│       │   └── repositories/
 │       └── presentation/
 │           ├── viewmodels/
 │           ├── pages/
 │           └── widgets/
 └── shared/
-    └── widgets/
-        ├── atoms/
-        └── molecules/
+    ├── models/            # BreedModel (used by both features)
+    └── widgets/           # widgets.dart barrel
+        ├── atoms/         # atoms.dart barrel
+        └── molecules/     # molecules.dart barrel
 ```
 
 ## API
@@ -125,8 +136,8 @@ spacing, sizes, typography or border radius.
 
 ## Requirements
 
-- Flutter SDK >= 3.44.0
-- Dart SDK >= 3.12.0
+- Flutter SDK 3.44.8 (stable channel)
+- Dart SDK 3.12.2
 - Android SDK or iOS Xcode
 
 ## Getting Started
@@ -139,9 +150,27 @@ flutter pub get
 flutter run
 ```
 
+## Debugging
+
+With the app running in debug mode (`flutter run` or F5), open Flutter
+DevTools for live diagnostics:
+
+- VS Code: `Ctrl+Shift+P` → "Dart: Open DevTools in Web Browser"
+- Or open the DevTools URL printed by `flutter run` in your browser
+
+Useful tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Network** | HTTP traffic — requests, headers (`x-api-key`), status, response JSON, timing |
+| **Widget Inspector** | Live widget tree with properties and layout |
+| **riverpod** | Provider states in real time (loading/data/error) |
+| **Performance** | Frame timeline — detects jank and skipped frames |
+| **Memory** | RAM usage over time, heap snapshots, leak detection |
+
 ## Testing
 
-The project has 87 unit and widget tests covering user flows end to end:
+The project has 90 unit and widget tests covering user flows end to end:
 list loading, search, navigation, deep links, error states, retry
 recovery, and refetch on re-entry.
 
@@ -163,19 +192,22 @@ constants and runtime-only code (transitions, Dio client).
 
 ```
 test/
-├── fixtures/             # Shared fakes (FakeBreedsRepository)
+├── fixtures/             # Shared fakes + test data
+│                          # (FakeBreedsRepository, FakeBreedDetailRepository)
 ├── core/                 # Router constants
 ├── features/             # Mirrors lib/features
 │   ├── breeds/           # Datasource, repository, viewmodel, page, card
-│   ├── breed_detail/     # Page states, info panel
+│   ├── breed_detail/     # Datasource, repository, page states, info panel
 │   └── splash/
-└── shared/widgets/       # Atoms and molecules
+└── shared/               # Models, atoms and molecules
 ```
 
 Data-layer tests use **mocktail** (`MockDio`) to stub HTTP responses and
-verify calls. Widget tests inject `FakeBreedsRepository` through
+verify calls. Widget tests inject fake repositories through
 `ProviderScope` overrides.
 
-## License
+## About
 
-This project is proprietary. All rights reserved.
+Technical test project built to demonstrate Flutter architecture and
+engineering practices: MVVM + Feature-First, Riverpod, testing, and a
+centralized design system.
