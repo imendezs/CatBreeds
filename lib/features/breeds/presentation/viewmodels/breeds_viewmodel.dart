@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/breed_model.dart';
+import '../../../../shared/models/breed_model.dart';
 import '../../data/repositories/breeds_repository.dart';
 
 class SearchQueryNotifier extends Notifier<String> {
@@ -14,7 +14,7 @@ class SearchQueryNotifier extends Notifier<String> {
     return '';
   }
 
-  void update(String query) {
+  void updateSearchQuery(String query) {
     _timer?.cancel();
     if (query.isEmpty) {
       state = query;

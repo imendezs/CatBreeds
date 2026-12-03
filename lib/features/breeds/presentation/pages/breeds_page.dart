@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_router.dart';
-import '../../../../core/theme/app_sizes.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../shared/widgets/atoms/app_loading_widget.dart';
-import '../../../../shared/widgets/molecules/app_empty_widget.dart';
-import '../../../../shared/widgets/molecules/app_error_widget.dart';
-import '../../../../shared/widgets/molecules/app_search_bar.dart';
-import '../../data/models/breed_model.dart';
+import '../../../../core/theme/theme.dart';
+import '../../../../shared/models/breed_model.dart';
+import '../../../../shared/widgets/widgets.dart';
 import '../viewmodels/breeds_viewmodel.dart';
 import '../widgets/breed_card.dart';
 
@@ -36,7 +32,7 @@ class BreedsPage extends ConsumerWidget {
             child: AppSearchBar(
               hintText: 'Search breed...',
               onChanged: (query) =>
-                  ref.read(searchQueryProvider.notifier).update(query),
+                  ref.read(searchQueryProvider.notifier).updateSearchQuery(query),
             ),
           ),
         ),

@@ -33,7 +33,7 @@ void main() {
     });
 
     test('updates query after debounce', () async {
-      container.read(searchQueryProvider.notifier).update('abys');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('abys');
       expect(container.read(searchQueryProvider), '');
 
       await Future.delayed(const Duration(milliseconds: 1200));
@@ -42,16 +42,16 @@ void main() {
 
     test('debounces rapid updates', () async {
       container.read(searchQueryProvider.notifier)
-        ..update('a')
-        ..update('ab');
+        ..updateSearchQuery('a')
+        ..updateSearchQuery('ab');
 
       await Future.delayed(const Duration(milliseconds: 1200));
       expect(container.read(searchQueryProvider), 'ab');
     });
 
     test('applies empty query immediately', () async {
-      container.read(searchQueryProvider.notifier).update('a');
-      container.read(searchQueryProvider.notifier).update('');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('a');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('');
       expect(container.read(searchQueryProvider), '');
 
       await Future.delayed(const Duration(milliseconds: 1200));
@@ -72,7 +72,7 @@ void main() {
     test('filters breeds by name', () async {
       await container.read(breedsViewModelProvider.future);
 
-      container.read(searchQueryProvider.notifier).update('aby');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('aby');
       await Future.delayed(const Duration(milliseconds: 1200));
 
       final breeds = container.read(filteredBreedsProvider).value!;
@@ -83,7 +83,7 @@ void main() {
     test('returns empty when no breed matches', () async {
       await container.read(breedsViewModelProvider.future);
 
-      container.read(searchQueryProvider.notifier).update('xyz');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('xyz');
       await Future.delayed(const Duration(milliseconds: 1200));
 
       final breeds = container.read(filteredBreedsProvider).value!;
@@ -93,7 +93,7 @@ void main() {
     test('is case-insensitive', () async {
       await container.read(breedsViewModelProvider.future);
 
-      container.read(searchQueryProvider.notifier).update('AEGE');
+      container.read(searchQueryProvider.notifier).updateSearchQuery('AEGE');
       await Future.delayed(const Duration(milliseconds: 1200));
 
       final breeds = container.read(filteredBreedsProvider).value!;
