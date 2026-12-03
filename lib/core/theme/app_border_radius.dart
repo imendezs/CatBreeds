@@ -13,9 +13,4 @@ class AppBorderRadius {
   static const BorderRadius cardRadius  = BorderRadius.all(Radius.circular(md));
   static const BorderRadius inputRadius = BorderRadius.all(Radius.circular(sm));
   static const BorderRadius pillRadius  = BorderRadius.all(Radius.circular(full));
-
-  static const BorderRadius topRounded = BorderRadius.only(
-    topLeft: Radius.circular(xl),
-    topRight: Radius.circular(xl),
-  );
 }

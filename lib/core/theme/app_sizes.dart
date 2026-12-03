@@ -14,7 +14,6 @@ class AppSizes {
   static const double breedCardMaxWidth  = 500.0;
 
   static const double detailImageHeight  = 300.0;
-  static const double infoLabelWidth     = 90.0;
 
   static const double splashLogoSize = 120.0;
 
