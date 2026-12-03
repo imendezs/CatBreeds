@@ -32,4 +32,14 @@ void main() {
 
     expect(() => repository.getBreeds(), throwsException);
   });
+
+  test('getBreedById delegates to datasource', () async {
+    when(() => mockDatasource.getBreedById('abys'))
+        .thenAnswer((_) async => fakeBreed);
+
+    final result = await repository.getBreedById('abys');
+
+    expect(result, fakeBreed);
+    verify(() => mockDatasource.getBreedById('abys')).called(1);
+  });
 }

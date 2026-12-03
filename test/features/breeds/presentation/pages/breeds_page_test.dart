@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:catbreeds/core/router/app_router.dart';
+import 'package:catbreeds/features/breed_detail/presentation/pages/breed_detail_page.dart';
 import 'package:catbreeds/features/breeds/data/models/breed_model.dart';
 import 'package:catbreeds/features/breeds/data/repositories/breeds_repository.dart';
 import 'package:catbreeds/features/breeds/presentation/pages/breeds_page.dart';
@@ -12,10 +15,21 @@ import '../../../../fixtures/fake_breeds_repository.dart';
 Future<void> pumpPage(WidgetTester tester, BreedsRepository repo) {
   return tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null,
       overrides: [breedsRepositoryProvider.overrideWithValue(repo)],
       child: const MaterialApp(home: BreedsPage()),
     ),
   );
+}
+
+class _FlakyBreedsRepository extends FakeBreedsRepository {
+  int calls = 0;
+
+  @override
+  Future<List<BreedModel>> getBreeds() {
+    calls++;
+    return calls == 1 ? Future.error('network down') : super.getBreeds();
+  }
 }
 
 void main() {
@@ -85,6 +99,61 @@ void main() {
     expect(find.text('Aegean'), findsNothing);
   });
 
+  testWidgets('clearing search restores the full list', (tester) async {
+    await pumpPage(tester, const FakeBreedsRepository());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(BreedCard), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.clear));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(BreedCard), findsNWidgets(2));
+  });
+
+  testWidgets('tapping a breed card opens its detail page', (tester) async {
+    final router = GoRouter(
+      initialLocation: AppRoutes.breeds,
+      routes: [
+        GoRoute(
+          path: AppRoutes.breeds,
+          builder: (_, _) => const BreedsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.breedDetail,
+          builder: (_, state) =>
+              BreedDetailPage(breedId: state.pathParameters['id']!),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          breedsRepositoryProvider
+              .overrideWithValue(const FakeBreedsRepository()),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    await tester.tap(find.text('Abyssinian'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Temperament'), findsOneWidget);
+    expect(find.text('Origin'), findsOneWidget);
+  });
+
   testWidgets('shows error when fetch fails', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -102,5 +171,23 @@ void main() {
     await tester.pump();
 
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
+  });
+
+  testWidgets('recovers breeds after retry', (tester) async {
+    final repo = _FlakyBreedsRepository();
+    await pumpPage(tester, repo);
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('network down'), findsOneWidget);
+    expect(find.byType(BreedCard), findsNothing);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(BreedCard), findsNWidgets(2));
+    expect(find.text('Abyssinian'), findsOneWidget);
+    expect(repo.calls, 2);
   });
 }
