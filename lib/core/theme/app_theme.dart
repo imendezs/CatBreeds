@@ -49,13 +49,13 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: AppTextStyles.titleLarge,
         systemOverlayStyle: SystemUiOverlayStyle.dark.copyWith(
-          statusBarColor: Colors.transparent,
+          statusBarColor: AppColors.transparent,
         ),
       ),
       cardTheme: const CardThemeData(
         color: AppColors.surface,
         elevation: 0,
-        shadowColor: Colors.transparent,
+        shadowColor: AppColors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: AppBorderRadius.cardRadius,
           side: BorderSide(color: AppColors.border),
@@ -84,7 +84,7 @@ class AppTheme {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
         ),
-        hintStyle: const TextStyle(color: AppColors.descriptionText),
+        hintStyle: AppTextStyles.inputHint,
         constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
       ),
       dividerTheme: const DividerThemeData(

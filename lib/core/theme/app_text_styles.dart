@@ -144,6 +144,14 @@ class AppTextStyles {
   static const TextStyle breedName = titleMedium;
   static const TextStyle breedMeta = labelMedium;
   static const TextStyle breedDescription = bodyMedium;
+  static const TextStyle inputHint = TextStyle(
+    fontFamily: _font,
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0.25,
+    height: 1.43,
+    color: AppColors.descriptionText,
+  );
   static const TextStyle detailSectionLabel = TextStyle(
     fontFamily: _font,
     fontSize: 14,

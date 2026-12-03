@@ -10,10 +10,9 @@ class AppBorderRadius {
   static const double xl   = 24.0;
   static const double full = 100.0;
 
-  static const BorderRadius cardRadius   = BorderRadius.all(Radius.circular(md));
-  static const BorderRadius inputRadius  = BorderRadius.all(Radius.circular(sm));
-  static const BorderRadius buttonRadius = BorderRadius.all(Radius.circular(sm));
-  static const BorderRadius pillRadius   = BorderRadius.all(Radius.circular(full));
+  static const BorderRadius cardRadius  = BorderRadius.all(Radius.circular(md));
+  static const BorderRadius inputRadius = BorderRadius.all(Radius.circular(sm));
+  static const BorderRadius pillRadius  = BorderRadius.all(Radius.circular(full));
 
   static const BorderRadius topRounded = BorderRadius.only(
     topLeft: Radius.circular(xl),

@@ -7,7 +7,6 @@ class AppColors {
   static const Color primaryDark = Color(0xFFC4622F);
 
   static const Color white = Color(0xFFFFFFFF);
-  static const Color black = Color(0xFF000000);
 
   static const Color background = Color(0xFFF5F4F1);
   static const Color surface = Color(0xFFFFFFFF);
@@ -25,4 +24,6 @@ class AppColors {
   static const Color warning = Color(0xFFFF9500);
   static const Color error = Color(0xFFFF3B30);
   static const Color info = Color(0xFF007AFF);
+  static const Color transparent = Color(0x00000000);
+  static const Color overlayDark = Color(0x66000000);
 }
