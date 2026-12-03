@@ -85,10 +85,8 @@ class BreedsPage extends ConsumerWidget {
         return BreedCard(
           key: ValueKey(breed.id),
           breed: breed,
-          onTap: () => context.push(
-            AppRoutes.breedDetailPath(breed.id),
-            extra: breed,
-          ),
+          onTap: () =>
+              context.push(AppRoutes.breedDetailPath(breed.id)),
         );
       },
     );

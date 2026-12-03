@@ -8,6 +8,8 @@ class BreedsRepository {
   final BreedsRemoteDatasource _datasource;
 
   Future<List<BreedModel>> getBreeds() => _datasource.getBreeds();
+
+  Future<BreedModel> getBreedById(String id) => _datasource.getBreedById(id);
 }
 
 final breedsRepositoryProvider = Provider<BreedsRepository>((ref) {

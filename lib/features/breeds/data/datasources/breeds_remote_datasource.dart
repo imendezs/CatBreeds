@@ -9,13 +9,22 @@ class BreedsRemoteDatasource {
 
   final Dio _dio;
 
-  Future<List<BreedModel>> getBreeds() async {
+  Future<List<BreedModel>> getBreeds() => _request(() async {
+        final response = await _dio.get('/breeds');
+        final data = response.data as List<dynamic>;
+        return data
+            .map((e) => BreedModel.fromJson(e as Map<String, dynamic>))
+            .toList();
+      });
+
+  Future<BreedModel> getBreedById(String id) => _request(() async {
+        final response = await _dio.get('/breeds/$id');
+        return BreedModel.fromJson(response.data as Map<String, dynamic>);
+      });
+
+  Future<T> _request<T>(Future<T> Function() call) async {
     try {
-      final response = await _dio.get('/breeds');
-      final data = response.data as List<dynamic>;
-      return data
-          .map((e) => BreedModel.fromJson(e as Map<String, dynamic>))
-          .toList();
+      return await call();
     } on DioException catch (e) {
       throw AppError.fromDio(e);
     } catch (_) {
