@@ -64,22 +64,9 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        border: OutlineInputBorder(
-          borderRadius: AppBorderRadius.inputRadius,
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: AppBorderRadius.inputRadius,
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: AppBorderRadius.inputRadius,
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: AppBorderRadius.inputRadius,
-          borderSide: const BorderSide(color: AppColors.error),
-        ),
+        border: _inputBorder(AppColors.border),
+        focusedBorder: _inputBorder(AppColors.primary, width: 2),
+        errorBorder: _inputBorder(AppColors.error),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
@@ -99,6 +86,13 @@ class AppTheme {
         color: AppColors.secondaryText,
         size: AppSizes.iconMd,
       ),
+    );
+  }
+
+  static OutlineInputBorder _inputBorder(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderRadius: AppBorderRadius.inputRadius,
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }
