@@ -18,9 +18,9 @@ class BreedInfoPanel extends StatelessWidget {
           _Header(breed: breed),
           const SizedBox(height: AppSpacing.md),
           _QuickStats(breed: breed),
-          if (breed.temperament.isNotEmpty) ...[
+          if (breed.temperamentTraits.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
-            _TemperamentSection(temperament: breed.temperament),
+            _TemperamentSection(traits: breed.temperamentTraits),
           ],
           if (breed.description.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
@@ -129,13 +129,12 @@ String _withUnit(String value, String unit) =>
     RegExp(r'\d').hasMatch(value) ? '$value $unit' : value;
 
 class _TemperamentSection extends StatelessWidget {
-  final String temperament;
+  final List<String> traits;
 
-  const _TemperamentSection({required this.temperament});
+  const _TemperamentSection({required this.traits});
 
   @override
   Widget build(BuildContext context) {
-    final traits = temperament.split(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -12,5 +12,5 @@ class BreedDetailRepository {
 }
 
 final breedDetailRepositoryProvider = Provider<BreedDetailRepository>((ref) {
-  return BreedDetailRepository(ref.watch(breedDetailDatasourceProvider));
+  return BreedDetailRepository(ref.watch(breedDetailRemoteDatasourceProvider));
 });

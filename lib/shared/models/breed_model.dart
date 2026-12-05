@@ -35,6 +35,9 @@ class BreedModel {
     this.imageUrl,
   });
 
+  List<String> get temperamentTraits =>
+      temperament.isEmpty ? const [] : temperament.split(', ');
+
   factory BreedModel.fromJson(Map<String, dynamic> json) {
     return BreedModel(
       id: json['id'] as String,
