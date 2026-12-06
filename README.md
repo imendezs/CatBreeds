@@ -7,7 +7,7 @@ Cat breed explorer app built with Flutter. Consumes [The Cat API](https://thecat
 - **Breeds list** — Scrollable list of breed cards with image, name, origin and breed group
 - **Search** — Filter breeds by name with debounced input and clear button
 - **Breed detail** — Fetched on demand by id (`GET /breeds/:id`) with loading, error and retry states
-- **Deep linking** — `/breeds/:id` routes work without prior list navigation
+- **Direct route access** — `/breeds/:id` routes work without prior list navigation
 - **Adaptive layout** — Responsive grid columns and two-pane detail on wide screens
 - **Error handling** — User-friendly messages for connectivity, timeout, 404 and malformed responses
 - **Slide transitions** — iOS-style push/pop page transitions with parallax
@@ -171,8 +171,8 @@ Useful tabs:
 ## Testing
 
 The project has 90 unit and widget tests covering user flows end to end:
-list loading, search, navigation, deep links, error states, retry
-recovery, and refetch on re-entry.
+list loading, search, navigation, error states, retry recovery, and
+refetch on re-entry.
 
 ```bash
 # Run the whole suite
